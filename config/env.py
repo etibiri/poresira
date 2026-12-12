@@ -19,7 +19,12 @@ def env_bool(name: str, default: bool = False) -> bool:
 
 def env_int(name: str, default: int) -> int:
     raw_value = os.environ.get(name, "").strip()
-    return int(raw_value) if raw_value else default
+    if not raw_value:
+        return default
+    try:
+        return int(raw_value)
+    except ValueError as exc:
+        raise ValueError(f"Environment variable {name} must be an integer, got {raw_value!r}") from exc
 
 
 def env_list(name: str, default: str = "") -> list[str]:
