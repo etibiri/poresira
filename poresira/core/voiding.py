@@ -18,8 +18,16 @@ class VoidableQuerySet(models.QuerySet):
     def active(self):
         return self.filter(voided_at__isnull=True)
 
+    def voided(self):
+        return self.filter(voided_at__isnull=False)
+
     def delete(self):
         raise HardDeleteForbiddenError("Voidable records cannot be deleted; void them instead.")
+
+
+class ActiveVoidableManager(models.Manager):
+    def get_queryset(self):
+        return VoidableQuerySet(self.model, using=self._db).active()
 
 
 class VoidableModel(models.Model):
@@ -41,6 +49,7 @@ class VoidableModel(models.Model):
     void_reason = models.TextField(blank=True, editable=False)
 
     objects = VoidableQuerySet.as_manager()
+    active_objects = ActiveVoidableManager()
 
     class Meta:
         abstract = True
