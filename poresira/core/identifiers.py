@@ -62,8 +62,13 @@ def format_identifier(site_prefix: str, type_code: str, year: int, counter: int)
     return f"{site_prefix}-{type_code}{year_code}-{counter_code}-{check}"
 
 
+def normalize_identifier(identifier: str) -> str:
+    """Return canonical uppercase form of an identifier with surrounding whitespace removed."""
+    return identifier.strip().upper()
+
+
 def is_valid_identifier(identifier: str) -> bool:
-    match = IDENTIFIER_PATTERN.match(identifier.upper())
+    match = IDENTIFIER_PATTERN.match(normalize_identifier(identifier))
     if match is None:
         return False
     payload = f"{match['type_code']}{match['year']}{match['counter']}{match['check']}"
