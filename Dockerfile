@@ -23,8 +23,8 @@ ARG PORESIRA_VERSION=dev
 ENV PORESIRA_VERSION=${PORESIRA_VERSION} \
     DJANGO_SETTINGS_MODULE=config.settings.prod
 
-RUN DJANGO_SECRET_KEY=build-only python manage.py compilemessages \
-    && DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput \
+RUN POSTGRES_PASSWORD=build-only DJANGO_SECRET_KEY=build-only python manage.py compilemessages \
+    && POSTGRES_PASSWORD=build-only DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput \
     && useradd --system --no-create-home poresira
 USER poresira
 
